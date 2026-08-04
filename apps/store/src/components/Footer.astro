@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+
+interface Props {
+  /** Repo this page points at: the app's on a detail page, the org's elsewhere. */
+  repoUrl?: string;
+  repoLabel?: string;
+}
+
+const { repoUrl = site.github.url, repoLabel = site.github.label } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="u-divider"></div>
+  <div class="footer__row">
+    <span>open source</span>
+    <div class="footer__links">
+      <a class="footer__link" href={repoUrl}>
+        <Icon name="brand-github" size={14} />{repoLabel}
+      </a>
+      <span class="u-mono">{site.year}</span>
+    </div>
+  </div>
+</footer>

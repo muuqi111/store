@@ -1,0 +1,43 @@
+/* muuqi webfonts
+   Self-hosted. The woff2 files come from the @fontsource-variable packages and
+   are emitted, hashed, into /_astro/ by the build. No third-party request.
+
+   The @font-face rules are written out here rather than importing the packages'
+   own stylesheets, for two reasons:
+
+   1. Fontsource names its variable families "Outfit Variable" and "JetBrains
+      Mono Variable". Importing those would force --ds-font to be rewritten, and
+      a mismatch between token and family name fails silently: the page just
+      renders in system-ui. Declaring the faces here keeps the design system's
+      token values exactly as specified.
+   2. The packages ship every subset (JetBrains Mono has twelve files, including
+      cyrillic, greek and italics this site never uses). unicode-range means a
+      browser would not download them, but they would all still sit in the
+      deploy. Latin covers English and French, which is all this site is
+      written in.
+
+   Both are variable across the weight axis, so one file per family serves 400,
+   500 and 600. If a path below ever breaks, the build fails at resolve time
+   rather than shipping a page with no webfont. */
+
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}

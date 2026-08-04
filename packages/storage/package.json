@@ -1,0 +1,11 @@
+{
+  "name": "@muuqi/storage",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared local-first persistence for muuqi apps: nothing leaves the device",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": ["src"]
+}

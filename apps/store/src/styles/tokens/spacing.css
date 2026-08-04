@@ -1,0 +1,17 @@
+/* muuqi spacing (base 4px) */
+:root {
+  --ds-space-1: 4px;   /* micro: inline icons, fine adjustment */
+  --ds-space-2: 8px;   /* internal gaps inside components */
+  --ds-space-3: 12px;  /* padding of compact cards */
+  --ds-space-4: 16px;  /* standard padding, gap between elements */
+  --ds-space-5: 24px;  /* internal sections, group spacing */
+  --ds-space-6: 32px;  /* page padding, section spacing */
+  --ds-space-7: 48px;  /* large spacing, major separators */
+  --ds-space-8: 64px;  /* hero, full-page sections */
+
+  /* Layout */
+  --ds-max-width: 1280px;
+  --ds-gutter-mobile:  16px;
+  --ds-gutter-desktop: 24px;
+  --ds-touch-target:   44px; /* minimum interactive size on touch */
+}

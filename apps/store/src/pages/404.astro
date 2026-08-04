@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Not found · muuqi store" description="That page isn't here." noindex>
+  <div class="empty" style="margin-top:72px">
+    <Icon name="mood-empty" size={24} />
+    <p class="empty__title">That page isn't here.</p>
+    <p class="empty__hint">The app may have moved, or the link was never right.</p>
+    <div class="empty__action">
+      <a class="btn btn--secondary btn--sm" href="/">
+        <Icon name="arrow-left" size={13} />All apps
+      </a>
+    </div>
+  </div>
+</Base>

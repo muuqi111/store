@@ -1,0 +1,33 @@
+---
+/**
+ * Glass navbar, variant (a) of the four drawn in the design file: the mono
+ * path wordmark, no logo. Labelled ghost buttons on desktop collapse to icon
+ * buttons below 700px; both sets are in the DOM and CSS picks one.
+ */
+import Icon from './Icon.astro';
+import { site } from '../data/site.js';
+---
+
+<nav class="glass navbar">
+  <a class="navbar__brand" href="/" aria-label={site.name}>
+    <b>{site.wordmark.brand}</b><span>{site.wordmark.path}</span>
+  </a>
+
+  <div class="navbar__links">
+    <a class="btn btn--ghost btn--sm" href={site.portfolio.url}>
+      <Icon name="external-link" size={14} />Portfolio
+    </a>
+    <a class="btn btn--ghost btn--sm" href={site.github.url}>
+      <Icon name="brand-github" size={14} />GitHub
+    </a>
+  </div>
+
+  <div class="navbar__links navbar__links--compact">
+    <a class="icon-btn" href={site.portfolio.url} aria-label="Portfolio" title="Portfolio">
+      <Icon name="external-link" size={17} />
+    </a>
+    <a class="icon-btn" href={site.github.url} aria-label="GitHub" title="GitHub">
+      <Icon name="brand-github" size={17} />
+    </a>
+  </div>
+</nav>

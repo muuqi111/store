@@ -1,0 +1,15 @@
+---
+/** Pill status badge: 12% semantic fill, full-colour text and border. */
+interface Props {
+  tone?: 'success' | 'warning' | 'default';
+  dot?: boolean;
+  class?: string;
+}
+
+const { tone = 'default', dot = true, class: className } = Astro.props;
+---
+
+<span class:list={['badge', `badge--${tone}`, className]}>
+  {dot && <span class="badge__dot" aria-hidden="true"></span>}
+  <slot />
+</span>

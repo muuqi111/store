@@ -1,0 +1,58 @@
+---
+import Icon from './Icon.astro';
+import Badge from './Badge.astro';
+import { STATUS_TONE, haystack, type App } from '../lib/catalogue.ts';
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const { name, icon, category, tagline, status, tags, appUrl, repoUrl } = app.data;
+const isWip = status === 'wip';
+---
+
+<article
+  class:list={['card', 'card--surface', 'app-card', isWip && 'app-card--wip']}
+  data-app
+  data-category={category}
+  data-haystack={haystack(app)}
+>
+  <span class="app-card__icon">
+    <Icon name={icon} size={21} />
+  </span>
+
+  <span class="app-card__badge">
+    <Badge tone={STATUS_TONE[status]}>{status}</Badge>
+  </span>
+
+  <div class="app-card__text">
+    <h3 class="app-card__name">
+      <a href={`/apps/${app.id}/`}>{name}</a>
+    </h3>
+    <p class="app-card__tagline">{tagline}</p>
+  </div>
+
+  <div class="app-card__tags tag-row">
+    {tags.map((tag) => <span class="tag">{tag}</span>)}
+  </div>
+
+  <div class="u-divider app-card__divider"></div>
+
+  <div class="app-card__actions">
+    {
+      appUrl === null ? (
+        <span class="app-card__wip">
+          <Icon name="tool" size={14} />in progress
+        </span>
+      ) : (
+        <a class="app-card__launch" href={appUrl} rel="noopener">
+          Launch<Icon name="arrow-right" size={15} />
+        </a>
+      )
+    }
+    <a class="app-card__source" href={repoUrl} rel="noopener" aria-label={`${name} source on GitHub`}>
+      <Icon name="brand-github" size={15} />source
+    </a>
+  </div>
+</article>

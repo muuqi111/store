@@ -1,0 +1,19 @@
+{
+  "name": "muuqi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "muuqi monorepo: the store and the packages it shares",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @muuqi/store dev",
+    "build": "pnpm --filter @muuqi/store build",
+    "preview": "pnpm --filter @muuqi/store preview",
+    "check": "pnpm --filter @muuqi/store check",
+    "icons": "pnpm --filter @muuqi/store icons",
+    "build:all": "pnpm -r build"
+  }
+}

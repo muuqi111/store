@@ -1,0 +1,35 @@
+/* muuqi typography
+   Outfit everywhere. Sentence case always. Max two weights per screen (400 + 500;
+   600 reserved for display). Mono only for code / tokens / hex values. */
+:root {
+  --ds-font:      'Outfit', system-ui, sans-serif;
+  --ds-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+
+  /* Weights: two per screen max */
+  --ds-weight-light:   300;
+  --ds-weight-regular: 400;
+  --ds-weight-medium:  500;
+  --ds-weight-semibold:600;
+
+  /* Type scale (px) */
+  --ds-text-display: 32px; /* hero accroches, 600 */
+  --ds-text-h1:      24px; /* page title, 500 */
+  --ds-text-h2:      18px; /* section / panel, 500 */
+  --ds-text-h3:      15px; /* sub-section, group label, 500 */
+  --ds-text-body:    14px; /* body, descriptions, 400 */
+  --ds-text-small:   12px; /* metadata, timestamps, hints, 400 */
+  --ds-text-caption: 11px; /* uppercase tracked section labels, 500 */
+
+  /* Line-height */
+  --ds-leading-tight: 1.15; /* headings */
+  --ds-leading-body:  1.6;  /* body copy */
+
+  /* Letter-spacing for uppercase caption labels */
+  --ds-tracking-caption: 0.10em;
+}
+
+/* Semantic aliases */
+:root {
+  --font-sans: var(--ds-font);
+  --font-mono: var(--ds-font-mono);
+}

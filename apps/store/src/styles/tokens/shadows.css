@@ -1,0 +1,15 @@
+/* muuqi shadows & depth
+   Depth comes from glass layers and surface levels, not heavy shadows.
+   Shadows stay black with varying opacity, never colored, never glow. */
+:root {
+  --ds-shadow-sm: 0 1px 6px rgba(0, 0, 0, 0.25);
+  --ds-shadow-md: 0 2px 12px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --ds-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.25);
+
+  /* Glass blur: never exceed 20px */
+  --ds-blur:    16px; /* cards, nav, modals */
+  --ds-blur-sm: 8px;  /* inputs, compact glass */
+
+  /* The glass reflection: a 1px top gradient on glass cards */
+  --ds-glass-reflection: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+}

@@ -1,0 +1,47 @@
+/* muuqi colors
+   Dark-first, single silver accent. Semantic colors at 12% opacity for
+   backgrounds, full color for text/borders. Never hardcode hex outside tokens. */
+:root {
+  /* Surfaces & background (deepest → highest) */
+  --ds-bg:           #0e0e10;
+  --ds-surface:      #16161a;
+  --ds-surface-2:    #1e1e24;
+  --ds-surface-3:    #26262e;
+
+  /* Glass: translucent floating layers */
+  --ds-glass:        rgba(255, 255, 255, 0.04);
+  --ds-glass-border: rgba(255, 255, 255, 0.09);
+
+  /* Text */
+  --ds-text:         #f0eeea;
+  --ds-text-2:       rgba(240, 238, 234, 0.60);
+  --ds-text-3:       rgba(240, 238, 234, 0.35);
+
+  /* Accent: off-white / silver, the only accent in the system */
+  --ds-accent:        #e8e4dc;
+  --ds-accent-dim:    rgba(232, 228, 220, 0.12);
+  --ds-accent-border: rgba(232, 228, 220, 0.25);
+  --ds-accent-muted:  #9b9893;
+
+  /* Borders: always 0.5px in use, never thick */
+  --ds-border:        rgba(255, 255, 255, 0.07);
+  --ds-border-strong: rgba(255, 255, 255, 0.13);
+
+  /* Semantic: full color for text/borders, *-dim (12%) for fills */
+  --ds-success:      #5dcaa5;
+  --ds-success-dim:  rgba(93, 202, 165, 0.12);
+  --ds-warning:      #ef9f27;
+  --ds-warning-dim:  rgba(239, 159, 39, 0.12);
+  --ds-danger:       #f09595;
+  --ds-danger-dim:   rgba(240, 149, 149, 0.12);
+  --ds-info:         #85b7eb;
+  --ds-info-dim:     rgba(133, 183, 235, 0.12);
+
+  /* Semantic aliases */
+  --text-body:       var(--ds-text-2);
+  --text-heading:    var(--ds-text);
+  --text-muted:      var(--ds-text-3);
+  --surface-page:    var(--ds-bg);
+  --surface-card:    var(--ds-surface-2);
+  --surface-raised:  var(--ds-surface-3);
+}

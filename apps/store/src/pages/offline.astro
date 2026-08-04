@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+
+/**
+ * The service worker's navigation fallback. Precached on install, so it is the
+ * one page guaranteed to be there when the network is not.
+ */
+---
+
+<Base title="Offline · muuqi store" description="You are offline." noindex>
+  <div class="empty" style="margin-top:72px">
+    <Icon name="wifi-off" size={24} />
+    <p class="empty__title">You're offline.</p>
+    <p class="empty__hint">
+      Pages you have already opened still work. This one needs the network.
+    </p>
+    <div class="empty__action">
+      <a class="btn btn--secondary btn--sm" href="/">
+        <Icon name="arrow-left" size={13} />All apps
+      </a>
+    </div>
+  </div>
+</Base>

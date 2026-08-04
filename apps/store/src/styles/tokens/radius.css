@@ -1,0 +1,10 @@
+/* muuqi border radius
+   Mixed system: sharp for functional controls, rounded for containers, pill for chips.
+   The contrast (soft containers, geometric controls) creates the visual hierarchy. */
+:root {
+  --ds-radius-xs:   4px;   /* sharp: inline tags, compact badges, code blocks */
+  --ds-radius-sm:   6px;   /* controls: buttons, inputs, dropdowns, selects */
+  --ds-radius-md:   12px;  /* cards: surface cards, panels, modals */
+  --ds-radius-lg:   20px;  /* containers: glass cards, sidebars, sheets */
+  --ds-radius-pill: 999px; /* pill: round badges, toggles, chips, round avatars */
+}

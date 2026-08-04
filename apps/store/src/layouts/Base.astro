@@ -1,0 +1,77 @@
+---
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site.js';
+import '../styles/global.css';
+
+// Imported for their built URLs so the two webfonts can be preloaded. Without
+// this the browser only discovers them after it has parsed the stylesheet, and
+// both are needed above the fold: Outfit for everything, JetBrains Mono for the
+// wordmark in the navbar.
+import outfitWoff2 from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import monoWoff2 from '@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description?: string;
+  repoUrl?: string;
+  repoLabel?: string;
+  /** Machinery rather than content: the offline fallback and the 404. */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  repoUrl,
+  repoLabel,
+  noindex = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0e0e10" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preload" href={outfitWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoWoff2} as="font" type="font/woff2" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL('/assets/logo-mark.svg', Astro.site)} />
+  </head>
+  <body>
+    <div class="page">
+      <div class="page__glow" aria-hidden="true"></div>
+      <div class="page__inner">
+        <Navbar />
+        <main>
+          <slot />
+        </main>
+        <Footer repoUrl={repoUrl} repoLabel={repoLabel} />
+      </div>
+    </div>
+
+    <script>
+      // Dev is not registered: a service worker caching an HMR build is a
+      // debugging trap, not a feature.
+      if ('serviceWorker' in navigator && import.meta.env.PROD) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').catch(() => {
+            // An install failure must not take the page down with it.
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

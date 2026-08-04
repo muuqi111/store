@@ -1,0 +1,11 @@
+{
+  "name": "@muuqi/ui",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared muuqi design system components, extracted from the store as apps start reusing them",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": ["src"]
+}

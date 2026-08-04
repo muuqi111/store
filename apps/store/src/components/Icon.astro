@@ -1,0 +1,40 @@
+---
+/**
+ * Tabler outline glyph, inlined. Colour always inherits from the parent, so never
+ * pass a fill or stroke colour here. Decorative by default; give a `title` only
+ * when the icon is the sole carrier of meaning.
+ */
+import { ICONS } from './icons.js';
+
+interface Props {
+  name: string;
+  size?: number;
+  title?: string;
+  class?: string;
+}
+
+const { name, size = 16, title, class: className } = Astro.props;
+
+const body = ICONS[name as keyof typeof ICONS];
+if (!body) {
+  throw new Error(
+    `Icon "${name}" is not in the generated set. Add it to NAMES in scripts/build-icons.mjs and re-run the script.`,
+  );
+}
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  set:html={body}
+/>

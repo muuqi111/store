@@ -1,0 +1,26 @@
+{
+  "name": "@muuqi/store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "store.muuqi.dev, a catalogue of small, open-source web apps",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "icons": "node scripts/build-icons.mjs",
+    "icons:pwa": "node scripts/build-pwa-icons.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/outfit": "^5.3.0",
+    "astro": "^5.14.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tabler/icons": "^3.46.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,184 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Badge from '../../components/Badge.astro';
+import { getCollection, render } from 'astro:content';
+import { STATUS_TONE, formatDate, type App } from '../../lib/catalogue.ts';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map((app) => ({ params: { slug: app.id }, props: { app } }));
+}
+
+interface Props {
+  app: App;
+}
+
+const { app } = Astro.props;
+const { name, icon, category, tagline, status, tags, screenshots, addedAt, updatedAt, version, size, appUrl, repoUrl } =
+  app.data;
+
+// The description is the markdown body of the entry, so it can grow past one
+// paragraph without touching the schema.
+const { Content } = await render(app);
+
+const glance = [
+  { icon: 'lock', text: 'Data stored on your device' },
+  { icon: 'user-off', text: 'No account, no email' },
+  { icon: 'wifi-off', text: 'Works offline' },
+  { icon: 'license', text: 'Open source' },
+];
+
+const repoLabel = repoUrl.replace(/^https?:\/\//, '');
+---
+
+<Base
+  title={`${name} · muuqi store`}
+  description={tagline}
+  repoUrl={repoUrl}
+  repoLabel={repoLabel}
+>
+  <a class="detail__back" href="/">
+    <Icon name="arrow-left" size={16} />All apps
+  </a>
+
+  <header class="detail__head">
+    <div class="detail__identity">
+      <span class="detail__icon">
+        <Icon name={icon} size={34} />
+      </span>
+      <div class="detail__titles">
+        <div class="detail__titleRow">
+          <h1 class="detail__title">{name}</h1>
+          <Badge tone={STATUS_TONE[status]}>{status}</Badge>
+        </div>
+        <p class="detail__tagline">{tagline}</p>
+      </div>
+    </div>
+
+    <div class="detail__actions">
+      {
+        appUrl === null ? (
+          /* No launch affordance while an app is unfinished, same rule as the card. */
+          <span class="btn btn--secondary btn--lg btn--disabled" aria-disabled="true">
+            <Icon name="tool" size={16} />In progress
+          </span>
+        ) : (
+          <a class="btn btn--primary btn--lg" href={appUrl} rel="noopener">
+            <Icon name="rocket" size={16} />Launch app
+          </a>
+        )
+      }
+      <a class="btn btn--secondary btn--lg" href={repoUrl} rel="noopener">
+        <Icon name="brand-github" size={16} />View source
+      </a>
+    </div>
+  </header>
+
+  <div class="u-divider u-divider--accent detail__rule"></div>
+
+  <div class="detail__body">
+    <div class="detail__main">
+      <div class="detail__description"><Content /></div>
+
+      <section class="detail__section">
+        <span class="u-label">What it does</span>
+        <ul class="detail__list detail__list--does">
+          {
+            app.data.does.map((line) => (
+              <li>
+                <Icon name="check" size={16} />
+                <span>{line}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="detail__section">
+        <span class="u-label">What it doesn't do</span>
+        <ul class="detail__list detail__list--doesnt">
+          {
+            app.data.doesnt.map((line) => (
+              <li>
+                <Icon name="minus" size={16} />
+                <span>{line}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      {
+        screenshots.length > 0 && (
+          <section class="detail__section">
+            <span class="u-label">Screenshots</span>
+            <div class="shots">
+              {screenshots.map((shot) =>
+                shot.src ? (
+                  <figure class="shot">
+                    <img src={shot.src} alt={`${name}: ${shot.caption}`} loading="lazy" />
+                  </figure>
+                ) : (
+                  /* Dashed until a real capture lands; same frame either way. */
+                  <div class="shot shot--placeholder">
+                    <Icon name="photo" size={22} />
+                    <span>{shot.caption} (placeholder)</span>
+                  </div>
+                ),
+              )}
+            </div>
+          </section>
+        )
+      }
+
+      <div class="u-divider"></div>
+
+      <div class="meta-row">
+        <div class="meta-cell">
+          <span class="u-label">Added</span>
+          <span class="meta-cell__value">{formatDate(addedAt)}</span>
+        </div>
+        <div class="meta-cell">
+          <span class="u-label">Last updated</span>
+          <span class="meta-cell__value">{formatDate(updatedAt)}</span>
+        </div>
+        <div class="meta-cell">
+          <span class="u-label">Tags</span>
+          <div class="tag-row">
+            {tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="glass card card--glass glance">
+      <span class="u-label">At a glance</span>
+      <ul class="glance__list">
+        {
+          glance.map((item) => (
+            <li>
+              <Icon name={item.icon} size={16} />
+              <span>{item.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="u-divider"></div>
+      <dl class="glance__facts">
+        <div class="glance__fact">
+          <dt>Version</dt>
+          <dd class="u-mono">{version}</dd>
+        </div>
+        <div class="glance__fact">
+          <dt>Size</dt>
+          <dd class="u-mono">{size}</dd>
+        </div>
+        <div class="glance__fact">
+          <dt>Category</dt>
+          <dd>{category}</dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+</Base>
